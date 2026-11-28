@@ -86,6 +86,7 @@
   .group-head span{font-size:12px;color:var(--ink-3)}
 
   .row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
+  .row.first{grid-template-columns:240px 1fr;align-items:center}
   .media{margin:0}
   .media a{display:block}
   .media img{display:block;width:100%;height:auto;border-radius:10px}
@@ -117,9 +118,6 @@
   footer{padding:34px 0 48px;border-top:1px solid var(--line);margin-top:18px}
   footer p{margin:0 0 7px;font-size:12px;color:var(--ink-3)}
 
-  @media (max-width:1000px){
-    .row{grid-template-columns:repeat(3,1fr)}
-  }
   @media (max-width:820px){
     .phases,.mech,.stack{grid-template-columns:1fr}
     .fit{grid-template-columns:1fr}
@@ -127,10 +125,15 @@
     section{padding:38px 0}
     .opening{grid-template-columns:1fr;gap:18px;padding-top:20px}
     .opening .phone{max-width:230px}
+    .row.first{grid-template-columns:1fr;gap:12px}
   }
-  @media (max-width:680px){
+  @media (max-width:760px){
     .row{grid-template-columns:repeat(2,1fr);gap:12px}
     .crop{max-height:300px}
+  }
+  @media (max-width:420px){
+    .row{gap:10px}
+    .media figcaption{font-size:11px}
   }
   @media (prefers-reduced-motion:no-preference){
     .card,.phase,.cta{animation:rise .6s cubic-bezier(.2,.7,.3,1) both}
@@ -251,7 +254,7 @@
 
     <div class="group">
       <div class="group-head"><h3>首页 / 对话</h3><span>入口与主线</span></div>
-      <div class="row">
+      <div class="row first">
         <figure class="media">
           <a href="img/home.jpg" target="_blank" rel="noopener">
             <div class="phone"><img loading="lazy" src="img/home.jpg" alt="首页：问候语、输入框、最近的对话列表"></div>
