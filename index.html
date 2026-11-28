@@ -46,10 +46,9 @@
   h2{font-size:clamp(20px,2.3vw,25px);margin:0;font-weight:600;letter-spacing:.01em}
   .sec-note{font-size:13px;color:var(--ink-3);margin:-8px 0 20px;padding-left:40px}
 
-  .opening{display:grid;grid-template-columns:240px 1fr;gap:34px;align-items:center;padding:26px 0 8px}
-  .opening .label{font-size:11.5px;letter-spacing:.18em;color:var(--accent);margin-bottom:10px}
-  .opening .copy p{margin:0 0 10px;color:var(--ink-2);font-size:14.5px;max-width:36em}
-  .opening .copy p.note{font-size:12.5px;color:var(--ink-3)}
+  .opening{padding:26px 0 8px}
+  .opening .label{display:block;font-size:11.5px;letter-spacing:.18em;color:var(--accent);margin-bottom:12px}
+  .opening .phone{width:240px;max-width:100%}
 
   .intro p{margin:0 0 13px;color:var(--ink-2);max-width:52em;font-size:15px}
   .intro strong{color:var(--ink);font-weight:600}
@@ -112,8 +111,8 @@
     .fit{grid-template-columns:1fr}
     .sec-note{padding-left:0}
     section{padding:38px 0}
-    .opening{grid-template-columns:1fr;gap:18px;padding-top:20px}
-    .opening .phone{max-width:230px}
+    .opening{padding-top:20px}
+    .opening .phone{width:230px}
     .row.first{grid-template-columns:1fr;gap:12px}
     .pair{grid-template-columns:1fr;gap:3px;padding:11px 0}
     .games{grid-template-columns:1fr 1fr}
@@ -155,16 +154,12 @@
   </div>
 
   <div class="opening">
+    <span class="label">开场演示 · 4 分 40 秒实录</span>
     <div class="phone">
       <video controls playsinline preload="metadata" poster="img/poster-qa.jpg">
         <source src="media/demo-qa.mp4" type="video/mp4">
         你的浏览器不支持内嵌视频。
       </video>
-    </div>
-    <div class="copy">
-      <div class="label">开场演示 · 4 分 40 秒实录</div>
-      <p>用户说晚上想吃炸鸡又怕胖、室友还喊着放纵；助手先问清这周已经在外吃过几顿，再把「今晚吃、明天吃什么」收成一个具体方案：换一家外卖，炸鸡留到下次。</p>
-      <p class="note">真机录屏；左上角的「已连接」是开发者工具的调试提示。</p>
     </div>
   </div>
 
@@ -283,7 +278,7 @@
         <div class="game"><b>念头泡泡</b><p>设计笔记写得很直接：这一版要<strong>解压</strong>，不是做题——没有倒计时、没有对错，只有手感和即时反馈。主题沿用上一版的控制二分法（斯多葛；认知行为疗法也在用）：先分清哪些不在自己手里，再把注意力挪回能动手的。泡泡就是把这个动作变成可戳的一下。</p></div>
         <div class="game"><b>叠石·枯山水</b><p>依据是<strong>心流</strong>：挑战与技能要匹配，太难会焦虑、太易会无聊。第一版被嫌「太简单」，于是改成对齐剪切——石块左右滑动、掐时机落子，速度随层数上升但封顶；落点越准，连击和反馈越强，注意力被收在手上。</p></div>
         <div class="game"><b>感恩漂流瓶</b><p>对应的是感恩干预里的<strong>感恩日记</strong>：不是假装开心，而是主动注意到被忽略的好事，对抗大脑的负面偏向。玩法保留这个动作——写一件具体的小事扔进海里，再从海里捞一句别人的感谢回来。</p></div>
-        <div class="game"><b>解结·理心</b><p>做的是一个具体动作：把缠住的东西变成屏幕上看得见的线，先看清哪根连着哪根，再一根根解开。开始前可以先写一句当下的纠结（只存本机，不上传），缠→拆→解就是它设计的顺序。</p></div>
+        <div class="game"><b>解结·理心</b><p>这个玩法更接近两个概念——是事后对应，不是当初的设计依据：一是叙事取向里的<strong>外化</strong>，把说不清的纠缠变成看得见的线，先分开、再处理；二是班杜拉的<strong>自我效能</strong>，亲手做成的小事是掌控感的重要来源之一，每理清一关就是一次小的练习。</p></div>
       </div>
       <p class="games-note">共同点：把脑子里不可控的思绪，变成手上能完成的小动作。</p>
     </div>
