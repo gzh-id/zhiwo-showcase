@@ -64,6 +64,7 @@
   .pair b{font-size:14.5px;color:var(--ink);font-weight:600}
   .pair p{margin:0;font-size:13.5px;color:var(--ink-2)}
   .deploy{margin:18px 0 0;font-size:13px;color:var(--ink-3);border-left:2px solid var(--line);padding-left:12px;max-width:52em}
+  .takeaway{margin:20px 0 0;font-size:15px;color:var(--ink);font-weight:600}
 
   .group{margin-bottom:34px}
   .group:last-child{margin-bottom:0}
@@ -94,6 +95,8 @@
   .game{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
   .game b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:3px}
   .game p{margin:0;font-size:12px;color:var(--ink-3);line-height:1.6}
+  .game p strong{color:var(--ink-2);font-weight:600}
+  .games-note{margin:14px 0 0;font-size:12.5px;color:var(--ink-3);max-width:60em}
 
   .cta{background:linear-gradient(180deg,#FFFDF8,#FAF4E8);border:1px solid var(--line);border-radius:20px;
        padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -180,31 +183,24 @@
   </section>
 
   <section>
-    <div class="sec-head"><span class="sec-no">02</span><h2>想要什么效果，怎么做到</h2></div>
-    <p class="intro" style="margin-bottom:14px"><strong>一句话：</strong>让对话能推进、结尾能收口，而且不说空话。做法是把「走到哪一步」和「这句话能不能发」交给规则，模型只负责把话说自然。</p>
+    <div class="sec-head"><span class="sec-no">02</span><h2>它到底帮上了什么</h2></div>
+    <p class="intro" style="margin-bottom:14px">纠结的人不缺建议。朋友、搜索、AI，谁都愿意给一个答案；真正难的是，自己还没把话说完。<strong>答案听完就过去了，下一次遇到同类选择，还是从头乱一遍。</strong></p>
     <div class="pairs">
       <div class="pair">
-        <b>每一轮只问一个问题</b>
-        <p>先问清时间、场景、涉及的人，问够了才进入下一步，不会一口气抛三四个问题。</p>
+        <b>缺的不是答案，是把自己的条件说清楚</b>
+        <p>想要什么、怕失去什么、哪些能让步——这些平时没人问，自己也懒得想。没人追问，它们就一直是一团。</p>
       </div>
       <div class="pair">
-        <b>聊几轮就能收口</b>
-        <p>条件够了就把零散的回答收成两三条取舍，最后只落一个 24 小时内能做完的动作。</p>
+        <b>对话把一团感觉拆成几条能比较的条件</b>
+        <p>一轮只往前走一小步：先问清场景，再把回答收拢成两三条取舍，最后落到一个 24 小时内能做完的动作。</p>
       </div>
       <div class="pair">
-        <b>不说教、不跑题</b>
-        <p>模型写完先过一遍质检：问号数量、句子长度、禁用句式；不合格退回重写一次，再不合格就用兜底话术。</p>
-      </div>
-      <div class="pair">
-        <b>遇到危险话题不出事</b>
-        <p>命中危机信号就不进对话流程，直接给固定的安全回复，不靠模型临场判断。</p>
-      </div>
-      <div class="pair">
-        <b>改了逻辑不会悄悄坏</b>
-        <p>阶段判断、质检、类型识别都写成规则并配测试，动完先跑一遍回归。</p>
+        <b>为什么比直接要一个答案有用</b>
+        <p>通用答案不包含你的约束。条件是你自己说出来的，所以做完不后悔；换一个场景，这套说法还能接着用。</p>
       </div>
     </div>
-    <p class="deploy">落地形态：后端 FastAPI + SSE 流式输出，检索用 RAG（Milvus），小程序端逐字接收并缓存断点。</p>
+    <p class="deploy">机制只留两条做支撑：节奏由规则管，一次只问一件事、问够了才收口；出口的话先过一遍检查再发。模型负责把话说自然，不负责决定走到哪。</p>
+    <p class="takeaway">它不替你做决定，只是让那个已经在你心里的答案，变得说得清、做得到。</p>
   </section>
 
   <section>
@@ -284,11 +280,12 @@
         </figure>
       </div>
       <div class="games">
-        <div class="game"><b>念头泡泡</b><p>把反复冒出来的念头写成泡泡，戳破就放下——先让模糊的担心变成一个说得出口的句子。</p></div>
-        <div class="game"><b>叠石·枯山水</b><p>等石头稳住再落下一块，越准连击越高——练的是手忙的时候也能等一等。</p></div>
-        <div class="game"><b>感恩漂流瓶</b><p>写一句真实的感谢扔进海里——把注意力从「缺什么」挪到「已经有什么」。</p></div>
-        <div class="game"><b>解结·理心</b><p>把缠在一起的红绿线一根根连对——对应现实里越理越乱的事：先分开，再处理。</p></div>
+        <div class="game"><b>念头泡泡</b><p>借的是<strong>认知解离</strong>：把「我不行」这类念头写成泡泡，看清它只是一个冒出来的想法，不是事实；戳破的动作，让「我」和「念头」之间多一点距离。</p></div>
+        <div class="game"><b>叠石·枯山水</b><p>借的是<strong>专注与心流</strong>：落石要等稳、要对准，注意力被收在手上，留给反复琢磨的空间就少了；难度刚好卡在「要用点神、但够得着」的位置。</p></div>
+        <div class="game"><b>感恩漂流瓶</b><p>借的是<strong>感恩记录</strong>：写下一件具体的小事和为什么感谢，比笼统提醒自己「要感恩」更容易做到，也把注意力从缺什么挪到已经有什么。</p></div>
+        <div class="game"><b>解结·理心</b><p>借的是<strong>外化与拆分</strong>：先把缠住的线分清，再一根根连对，对应现实里的纠缠——先分成几件小事，做完一件就多一点「我能处理」的感觉。</p></div>
       </div>
+      <p class="games-note">共同点：把脑子里不可控的思绪，变成手上能完成的小动作。完成感本身，就是放松的一部分。</p>
     </div>
 
     <div class="group">
