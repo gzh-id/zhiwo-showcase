@@ -59,34 +59,22 @@
                  background:var(--accent);opacity:.55}
   .scope{margin:16px 0 0;font-size:13px;color:var(--ink-3);border-left:2px solid var(--line);padding-left:12px;max-width:52em}
 
-  .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 22px}
-  .phase{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
-  .phase .k{font-size:11px;letter-spacing:.18em;color:var(--accent)}
-  .phase h4{margin:5px 0 5px;font-size:15px;font-weight:600}
-  .phase p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.6}
-
-  .mech{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;
-        box-shadow:var(--shadow)}
-  .card h3{margin:0 0 8px;font-size:15.5px;font-weight:600;display:flex;gap:9px;align-items:baseline}
-  .card .idx{font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:400}
-  .card p{margin:0;color:var(--ink-2);font-size:13.5px;line-height:1.68}
-
-  .stack{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
-  .stack .col{background:rgba(255,253,248,.65);border:1px solid var(--line);border-radius:14px;padding:16px}
-  .stack h4{margin:0 0 8px;font-size:12.5px;letter-spacing:.08em;color:var(--accent);font-weight:600}
-  .stack ul{margin:0;padding-left:0;list-style:none;font-size:13px;color:var(--ink-2)}
-  .stack li{padding:2px 0;border-bottom:1px dashed rgba(228,218,202,.7)}
-  .stack li:last-child{border-bottom:0}
+  .pairs{border-top:1px solid var(--line);margin-top:4px}
+  .pair{display:grid;grid-template-columns:210px 1fr;gap:20px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .pair b{font-size:14.5px;color:var(--ink);font-weight:600}
+  .pair p{margin:0;font-size:13.5px;color:var(--ink-2)}
+  .deploy{margin:18px 0 0;font-size:13px;color:var(--ink-3);border-left:2px solid var(--line);padding-left:12px;max-width:52em}
 
   .group{margin-bottom:34px}
   .group:last-child{margin-bottom:0}
   .group-head{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
   .group-head h3{font-size:16px;margin:0;font-weight:600}
   .group-head span{font-size:12px;color:var(--ink-3)}
+  .group-note{font-size:12.5px;color:var(--ink-3);margin:12px 0 0;max-width:60em}
 
   .row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
   .row.first{grid-template-columns:240px 1fr;align-items:center}
+  .row.three{grid-template-columns:repeat(3,1fr)}
   .media{margin:0}
   .media a{display:block}
   .media img{display:block;width:100%;height:auto;border-radius:10px}
@@ -98,15 +86,14 @@
   .opening .phone{border-radius:26px;padding:7px}
   .opening .phone video{border-radius:20px}
 
-  .crop{position:relative;overflow:hidden;border-radius:16px;max-height:400px;background:#F0E9DB}
-  .crop img{width:100%;height:auto;display:block}
-  .crop:after{content:"";position:absolute;left:0;right:0;bottom:0;height:52px;
-              background:linear-gradient(rgba(255,253,248,0),rgba(255,253,248,.92))}
-  .more{font-size:11px;color:var(--accent-2)}
-
   .notecard{background:var(--card);border:1px dashed var(--dash);border-radius:14px;padding:16px 18px}
   .notecard b{display:block;font-size:12.5px;color:var(--ink-2);margin-bottom:4px}
   .notecard p{margin:0;font-size:12px;color:var(--ink-3);line-height:1.6}
+
+  .games{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+  .game{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .game b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:3px}
+  .game p{margin:0;font-size:12px;color:var(--ink-3);line-height:1.6}
 
   .cta{background:linear-gradient(180deg,#FFFDF8,#FAF4E8);border:1px solid var(--line);border-radius:20px;
        padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -119,24 +106,25 @@
   footer p{margin:0 0 7px;font-size:12px;color:var(--ink-3)}
 
   @media (max-width:820px){
-    .phases,.mech,.stack{grid-template-columns:1fr}
     .fit{grid-template-columns:1fr}
     .sec-note{padding-left:0}
     section{padding:38px 0}
     .opening{grid-template-columns:1fr;gap:18px;padding-top:20px}
     .opening .phone{max-width:230px}
     .row.first{grid-template-columns:1fr;gap:12px}
+    .pair{grid-template-columns:1fr;gap:3px;padding:11px 0}
+    .games{grid-template-columns:1fr 1fr}
   }
   @media (max-width:760px){
-    .row{grid-template-columns:repeat(2,1fr);gap:12px}
-    .crop{max-height:300px}
+    .row,.row.three{grid-template-columns:repeat(2,1fr);gap:12px}
   }
   @media (max-width:420px){
     .row{gap:10px}
     .media figcaption{font-size:11px}
+    .games{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:no-preference){
-    .card,.phase,.cta{animation:rise .6s cubic-bezier(.2,.7,.3,1) both}
+    .pair,.cta,.game{animation:rise .6s cubic-bezier(.2,.7,.3,1) both}
     @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   }
 </style>
@@ -192,65 +180,61 @@
   </section>
 
   <section>
-    <div class="sec-head"><span class="sec-no">02</span><h2>靠什么做到，怎么落地</h2></div>
-    <p class="intro" style="margin-bottom:20px">想要的效果只有一句：<strong>让对话能推进、能收口、不说空话</strong>。这件事不能指望「让模型自己看着办」，所以在生成前后各加了一层确定性逻辑——先算清楚走到哪一步，再约束这一步该怎么说。</p>
-
-    <div class="phases">
-      <div class="phase">
-        <div class="k">STEP 1</div>
-        <h4>澄清</h4>
-        <p>先把场景、时间、涉及的人问成事实，每轮只问一个具体、好回答的问题。</p>
+    <div class="sec-head"><span class="sec-no">02</span><h2>想要什么效果，怎么做到</h2></div>
+    <p class="intro" style="margin-bottom:14px"><strong>一句话：</strong>让对话能推进、结尾能收口，而且不说空话。做法是把「走到哪一步」和「这句话能不能发」交给规则，模型只负责把话说自然。</p>
+    <div class="pairs">
+      <div class="pair">
+        <b>每一轮只问一个问题</b>
+        <p>先问清时间、场景、涉及的人，问够了才进入下一步，不会一口气抛三四个问题。</p>
       </div>
-      <div class="phase">
-        <div class="k">STEP 2</div>
-        <h4>收敛</h4>
-        <p>事实够了，把零散回答收成两三条互相冲突的条件，用你的原话回指。</p>
+      <div class="pair">
+        <b>聊几轮就能收口</b>
+        <p>条件够了就把零散的回答收成两三条取舍，最后只落一个 24 小时内能做完的动作。</p>
       </div>
-      <div class="phase">
-        <div class="k">STEP 3</div>
-        <h4>收口</h4>
-        <p>不再追问，只落一个 24 小时内能做完的动作，并说明依据是哪几句。</p>
+      <div class="pair">
+        <b>不说教、不跑题</b>
+        <p>模型写完先过一遍质检：问号数量、句子长度、禁用句式；不合格退回重写一次，再不合格就用兜底话术。</p>
       </div>
-    </div>
-
-    <div class="mech">
-      <div class="card">
-        <h3><span class="idx">A</span>走到哪一步，是算出来的</h3>
-        <p>每个会话都维护着自己的状态：当前阶段、已经问过几个问题、出现过哪些锚点（时间、涉及的人、在意的条件），以及回避、已决定的信号。用户消息进来，先过一遍规则，判断这一步该继续澄清、转入收敛，还是直接收口；模型只负责把这一步该说的话写自然，不负责决定走到哪。</p>
+      <div class="pair">
+        <b>遇到危险话题不出事</b>
+        <p>命中危机信号就不进对话流程，直接给固定的安全回复，不靠模型临场判断。</p>
       </div>
-      <div class="card">
-        <h3><span class="idx">B</span>为什么用规则兜住，而不是让模型自由发挥</h3>
-        <p>有三件事不能交给生成模型：安全、节奏、可回归。危机必须确定性命中后立刻短路；一轮只问一个问题、问句不能太长，否则用户会跑；规则能写测试，模型自评不能。规则负责划定边界，模型在边界内措辞。</p>
-      </div>
-      <div class="card">
-        <h3><span class="idx">C</span>回复怎么被拦住、重写</h3>
-        <p>模型的输出不会直接发给用户，先过一道质检：问号数量、问句长度、各阶段的字数配额、禁用句式（连着追问、上来就给建议）。不达标就把原文连同具体的改写要求一起退回，重试一次；仍不达标，用这个阶段的兜底话术，保证发出去的每一句都在访谈节奏里。</p>
-      </div>
-      <div class="card">
-        <h3><span class="idx">D</span>危机怎么兜底</h3>
-        <p>命中危机信号时，不进追问流程，直接短路到固定的安全回复，不做生成式延展，也不把这段内容当成普通纠结继续推进。这条路径完全由规则控制，不依赖模型判断。</p>
+      <div class="pair">
+        <b>改了逻辑不会悄悄坏</b>
+        <p>阶段判断、质检、类型识别都写成规则并配测试，动完先跑一遍回归。</p>
       </div>
     </div>
-
-    <div class="stack">
-      <div class="col">
-        <h4>服务端</h4>
-        <ul><li>Python / FastAPI</li><li>SSE 流式输出</li><li>规则状态机</li></ul>
-      </div>
-      <div class="col">
-        <h4>检索</h4>
-        <ul><li>RAG 检索增强</li><li>向量检索（Milvus）</li><li>会话上下文</li></ul>
-      </div>
-      <div class="col">
-        <h4>小程序</h4>
-        <ul><li>原生 WXML / WXSS / JS</li><li>流式逐字接收</li><li>本地缓存与断点重放</li></ul>
-      </div>
-    </div>
+    <p class="deploy">落地形态：后端 FastAPI + SSE 流式输出，检索用 RAG（Milvus），小程序端逐字接收并缓存断点。</p>
   </section>
 
   <section>
     <div class="sec-head"><span class="sec-no">03</span><h2>页面与功能</h2></div>
     <p class="sec-note">模拟器真实截图；头像、昵称、账号与调试横幅已裁掉或打码。</p>
+
+    <div class="group">
+      <div class="group-head"><h3>登录与三道题</h3><span>进入后的第一步</span></div>
+      <div class="row three">
+        <figure class="media">
+          <a href="img/quiz.jpg" target="_blank" rel="noopener">
+            <div class="phone"><img loading="lazy" src="img/quiz.jpg" alt="三道题：做重大决定时最看重什么，两个选项"></div>
+          </a>
+          <figcaption><b>三道题</b>第 1 轮累计 3 题：「做重大决定时，你最看重的是」A / B 二选一，可以跳过。</figcaption>
+        </figure>
+        <figure class="media">
+          <a href="img/quiz-done.jpg" target="_blank" rel="noopener">
+            <div class="phone"><img loading="lazy" src="img/quiz-done.jpg" alt="答完三道题：回答收进画像，可进入对话或再来三题"></div>
+          </a>
+          <figcaption><b>答完</b>三个回答已经收进画像，可以进入对话，也可以再来 3 题。</figcaption>
+        </figure>
+        <figure class="media">
+          <a href="img/portrait-done.jpg" target="_blank" rel="noopener">
+            <div class="phone"><img loading="lazy" src="img/portrait-done.jpg" alt="初步画像已生成：完整度 41%，之前 25%，推荐线 70%"></div>
+          </a>
+          <figcaption><b>基础画像</b>完整度 41%（之前 25%，推荐线 70%）；账号与昵称已打码。</figcaption>
+        </figure>
+      </div>
+      <p class="group-note">进入后不论是否登录，都会先做这三道题（可以跳过），做完得到一份基础性格画像；登录微信后这份画像会长期保存，并在之后的对话里继续累积；游客模式下只保留 7 天。</p>
+    </div>
 
     <div class="group">
       <div class="group-head"><h3>首页 / 对话</h3><span>入口与主线</span></div>
@@ -299,10 +283,16 @@
           <figcaption><b>小游戏实录 · 2 分 30 秒</b>念头泡泡、叠石·枯山水、解结·理心、感恩漂流瓶依次操作。</figcaption>
         </figure>
       </div>
+      <div class="games">
+        <div class="game"><b>念头泡泡</b><p>把反复冒出来的念头写成泡泡，戳破就放下——先让模糊的担心变成一个说得出口的句子。</p></div>
+        <div class="game"><b>叠石·枯山水</b><p>等石头稳住再落下一块，越准连击越高——练的是手忙的时候也能等一等。</p></div>
+        <div class="game"><b>感恩漂流瓶</b><p>写一句真实的感谢扔进海里——把注意力从「缺什么」挪到「已经有什么」。</p></div>
+        <div class="game"><b>解结·理心</b><p>把缠在一起的红绿线一根根连对——对应现实里越理越乱的事：先分开，再处理。</p></div>
+      </div>
     </div>
 
     <div class="group">
-      <div class="group-head"><h3>我的</h3><span>画像、记录、测评与设置</span></div>
+      <div class="group-head"><h3>我的</h3><span>画像、记录与设置</span></div>
       <div class="row">
         <figure class="media">
           <a href="img/mine.jpg" target="_blank" rel="noopener">
@@ -311,44 +301,34 @@
           <figcaption><b>概览</b>画像完整度 78%；82 天陪伴、122 轮对话、5 个偏好标签。</figcaption>
         </figure>
         <figure class="media">
-          <a href="img/portrait.jpg" target="_blank" rel="noopener">
-            <div class="phone">
-              <div class="crop"><img loading="lazy" src="img/portrait.jpg" alt="偏好画像四维：能量来源、信息偏好、决策方式、生活节奏"></div>
-            </div>
+          <a href="img/portrait-1.jpg" target="_blank" rel="noopener">
+            <div class="phone"><img loading="lazy" src="img/portrait-1.jpg" alt="四维画像上半：能量来源、信息偏好、决策方式"></div>
           </a>
-          <figcaption><b>四维画像</b>能量来源 83%、信息偏好 60%、决策方式 72%、生活节奏 73%，各带证据段数。<span class="more">点开看长图</span></figcaption>
+          <figcaption><b>四维画像 · 上</b>能量来源 83%、信息偏好 60%、决策方式 72%，各带证据段数。</figcaption>
         </figure>
         <figure class="media">
-          <a href="img/records.jpg" target="_blank" rel="noopener">
-            <div class="phone">
-              <div class="crop"><img loading="lazy" src="img/records.jpg" alt="画像记录：每 7 天与 30 天留档，完整度 62% 到 75%"></div>
-            </div>
+          <a href="img/portrait-2.jpg" target="_blank" rel="noopener">
+            <div class="phone"><img loading="lazy" src="img/portrait-2.jpg" alt="四维画像下半：生活节奏与其他分类"></div>
           </a>
-          <figcaption><b>画像记录</b>每 7 / 30 天自动留档，9 月到 11 月完整度 62%–75%。<span class="more">点开看长图</span></figcaption>
+          <figcaption><b>四维画像 · 下</b>生活节奏 73%；「其他分类」里做决定更在意他人认可，其余几项标「还没聊到」。</figcaption>
+        </figure>
+        <figure class="media">
+          <a href="img/records-1.jpg" target="_blank" rel="noopener">
+            <div class="phone"><img loading="lazy" src="img/records-1.jpg" alt="画像记录上半：近几次留档，最新 62%"></div>
+          </a>
+          <figcaption><b>画像记录 · 上</b>最近的几次留档：最新 62%，比上一次低 13，标注了被多少段对话印证。</figcaption>
+        </figure>
+        <figure class="media">
+          <a href="img/records-2.jpg" target="_blank" rel="noopener">
+            <div class="phone"><img loading="lazy" src="img/records-2.jpg" alt="画像记录下半：9 月的两条 75% 与说明"></div>
+          </a>
+          <figcaption><b>画像记录 · 下</b>更早的记录：9 月的两条 75%，以及说明——只描述倾向，不下结论。</figcaption>
         </figure>
         <figure class="media">
           <a href="img/manual.jpg" target="_blank" rel="noopener">
             <div class="phone"><img loading="lazy" src="img/manual.jpg" alt="选择说明书：原话归纳决策节奏、最在意什么、回避倾向"></div>
           </a>
-          <figcaption><b>选择说明书</b>用原话归纳决策节奏、最在意什么、回避倾向。</figcaption>
-        </figure>
-        <figure class="media">
-          <a href="img/quiz.jpg" target="_blank" rel="noopener">
-            <div class="phone"><img loading="lazy" src="img/quiz.jpg" alt="偏好探索题：做重大决定时最看重什么，两个选项"></div>
-          </a>
-          <figcaption><b>探索题</b>第 1 轮累计 3 题：做重大决定时最看重什么，A / B 二选一。</figcaption>
-        </figure>
-        <figure class="media">
-          <a href="img/quiz-done.jpg" target="_blank" rel="noopener">
-            <div class="phone"><img loading="lazy" src="img/quiz-done.jpg" alt="一轮答完：三个回答收进画像，可进入对话或再来三题"></div>
-          </a>
-          <figcaption><b>一轮答完</b>三个回答收进画像，可以进入对话，或再来 3 题。</figcaption>
-        </figure>
-        <figure class="media">
-          <a href="img/portrait-done.jpg" target="_blank" rel="noopener">
-            <div class="phone"><img loading="lazy" src="img/portrait-done.jpg" alt="初步画像已生成：完整度 41%，之前 25%，推荐线 70%"></div>
-          </a>
-          <figcaption><b>初步画像</b>完整度 41%（之前 25%，推荐线 70%），账号与昵称已打码。</figcaption>
+          <figcaption><b>选择说明书</b>用原话归纳决策节奏、最在意什么、回避倾向，可点「这不像我」纠正。</figcaption>
         </figure>
         <figure class="media">
           <a href="img/settings.jpg" target="_blank" rel="noopener">
